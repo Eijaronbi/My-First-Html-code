@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>What is Goodwall? | Q&A</title>
+  <style>
+    :root {
+      --bg-start: #0b1220;
+      --bg-end: #0f2e4f;
+      --card: rgba(255, 255, 255, 0.08);
+      --card-border: rgba(255, 255, 255, 0.18);
+      --accent: #5df4ff;
+      --accent-2: #ff5df4;
+      --text: #f3f7ff;
+      --muted: rgba(243, 247, 255, 0.75);
+      --radius: 18px;
+      --shadow: 0 18px 35px rgba(0, 0, 0, 0.35);
+      --maxwidth: 900px;
+      --font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font);
+      color: var(--text);
+      background: radial-gradient(circle at 20% 20%, rgba(93, 244, 255, 0.22), transparent 55%),
+        radial-gradient(circle at 90% 30%, rgba(255, 93, 244, 0.22), transparent 55%),
+        linear-gradient(145deg, var(--bg-start), var(--bg-end));
+      min-height: 100vh;
+    }
+
+    header {
+      padding: 3.5rem 1.5rem 2rem;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: clamp(2.2rem, 4vw, 3.8rem);
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+
+    header p {
+      margin: 1rem auto 0;
+      max-width: 700px;
+      color: var(--muted);
+      font-size: 1.05rem;
+      line-height: 1.6;
+    }
+
+    main {
+      display: grid;
+      gap: 1.5rem;
+      max-width: var(--maxwidth);
+      margin: 0 auto 3.5rem;
+      padding: 0 1.25rem;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 1.45rem 1.6rem;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+    }
+
+    .card h2 {
+      margin: 0 0 0.75rem;
+      font-size: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      background: linear-gradient(130deg, var(--accent), var(--accent-2));
+      color: #0b1220;
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .accordion {
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      margin-top: 1rem;
+    }
+
+    .accordion-item {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .question {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 0;
+      background: transparent;
+      border: none;
+      font: inherit;
+      color: inherit;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .question:hover {
+      color: var(--accent);
+    }
+
+    .question:focus-visible {
+      outline: 3px solid rgba(93, 244, 255, 0.4);
+      outline-offset: 4px;
+    }
+
+    .answer {
+      max-height: 0;
+      overflow: hidden;
+      color: var(--muted);
+      transition: max-height 0.35s ease, padding 0.25s ease;
+    }
+
+    .answer.open {
+      padding: 0.75rem 0 1.05rem;
+      max-height: 14rem;
+    }
+
+    .answer p {
+      margin: 0;
+      line-height: 1.65;
+    }
+
+    .answer a {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    .wrong {
+      display: inline-block;
+      padding: 0.2rem 0.45rem;
+      border-radius: 999px;
+      background: rgba(255, 82, 82, 0.14);
+      color: #ff5d5d;
+      font-weight: 700;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1.5rem 2.5rem;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    @media (min-width: 900px) {
+      main {
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem;
+      }
+
+      header {
+        padding-top: 4.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>What is Goodwall?</h1>
+    <p>
+      Learn what the Goodwall app does, why students and young professionals use it, and how it helps people share achievements, find opportunities, and build their future.
+    </p>
+  </header>
+
+  <main>
+    <section class="card" aria-labelledby="about-title">
+      <h2 id="about-title">
+        About Goodwall <span class="badge">Intro</span>
+      </h2>
+      <div class="accordion" id="qa-about">
+        <div class="accordion-item">
+          <button class="question" type="button" aria-expanded="false">
+            What is Goodwall?
+            <span aria-hidden="true">▾</span>
+          </button>
+          <div class="answer" role="region" aria-hidden="true">
+            <p>
+              Goodwall is an app that helps you learn coding, boost AI productivity, and earn rewards
+              through achievements, challenges, and community support.
+            </p>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <button class="question" type="button" aria-expanded="false">
+            Is Goodwall a calculator app?
+            <span aria-hidden="true">▾</span>
+          </button>
+          <div class="answer" role="region" aria-hidden="true">
+            <p>
+              <span class="wrong">Wrong: Goodwall is a calculator app.</span> Goodwall is actually an app that helps
+              you learn coding, improve productivity with AI tools, and earn rewards by sharing achievements.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="features-title">
+      <h2 id="features-title">
+        Key Features <span class="badge">What it does</span>
+      </h2>
+      <div class="accordion" id="qa-features">
+        <div class="accordion-item">
+          <button class="question" type="button" aria-expanded="false">
+            How does Goodwall help you get opportunities?
+            <span aria-hidden="true">▾</span>
+          </button>
+          <div class="answer" role="region" aria-hidden="true">
+            <p>
+              Goodwall connects you with scholarships, jobs, and internships by matching your interests,
+              achievements, and goals with programs from universities, companies, and nonprofits.
+              You can also apply directly within the app.
+            </p>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <button class="question" type="button" aria-expanded="false">
+            What can I share on Goodwall?
+            <span aria-hidden="true">▾</span>
+          </button>
+          <div class="answer" role="region" aria-hidden="true">
+            <p>
+              You can share academic progress, coursework, projects, volunteering, awards, and
+              even small milestones like completing a workshop. The more you share, the better your
+              profile highlights what you care about.
+            </p>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <button class="question" type="button" aria-expanded="false">
+            Is Goodwall free to use?
+            <span aria-hidden="true">▾</span>
+          </button>
+          <div class="answer" role="region" aria-hidden="true">
+            <p>
+              Yes—Goodwall is free to download and use. Some opportunities or programs may have separate
+              eligibility requirements, but creating an account and connecting with opportunities is free.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="tips-title">
+      <h2 id="tips-title">
+        Tips for Getting the Most Out of Goodwall <span class="badge">Tips</span>
+      </h2>
+      <div class="accordion" id="qa-tips">
+        <div class="accordion-item">
+          <button class="question" type="button" aria-expanded="false">
+            How do I make my profile stand out?
+            <span aria-hidden="true">▾</span>
+          </button>
+          <div class="answer" role="region" aria-hidden="true">
+            <p>
+              Add a professional photo, describe your goals clearly, and post regular updates when you
+              finish projects or start new learning journeys. Use tags and categories so your profile can
+              be discovered by recruiters and mentors.
+            </p>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <button class="question" type="button" aria-expanded="false">
+            Can I connect with other users?
+            <span aria-hidden="true">▾</span>
+          </button>
+          <div class="answer" role="region" aria-hidden="true">
+            <p>
+              Yes. You can follow others, comment on posts, and join groups. Engaging with the community
+              helps you learn from others and opens doors to collaborations and mentorship.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>
+      This demo page is built using HTML, CSS, and JavaScript to show a responsive Q&amp;A layout.
+      Visit <a href="https://goodwall.org" target="_blank" rel="noopener noreferrer">Goodwall</a> to learn more.
+    </p>
+  </footer>
+
+  <script>
+    const accordions = document.querySelectorAll('.accordion');
+
+    function toggleItem(button, answer) {
+      const isOpen = button.getAttribute('aria-expanded') === 'true';
+      button.setAttribute('aria-expanded', String(!isOpen));
+      answer.classList.toggle('open', !isOpen);
+      answer.setAttribute('aria-hidden', String(isOpen));
+
+      const arrow = button.querySelector('span[aria-hidden]');
+      if (arrow) {
+        arrow.textContent = isOpen ? '▾' : '▴';
+      }
+    }
+
+    accordions.forEach((section) => {
+      section.querySelectorAll('.accordion-item').forEach((item) => {
+        const button = item.querySelector('.question');
+        const answer = item.querySelector('.answer');
+        button.addEventListener('click', () => toggleItem(button, answer));
+      });
+    });
+  </script>
+</body>
+</html>
